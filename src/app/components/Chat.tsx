@@ -1,15 +1,19 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import socket from '../lib/socket';
+import { useSocket } from './SocketProvider';
 
 export default function Chat() {
+     const socket = useSocket()
   const [messages, setMessages] = useState<{ id: string; text: string; timestamp: string }[]>([]);
   const [input, setInput] = useState('');
   const [connectionStatus, setConnectionStatus] = useState('Disconnected');
 
   useEffect(() => {
     // Connect to socket
+   
+    if(!socket) return ;
+    
     socket.connect();
 
     // Connection status handlers
@@ -148,36 +152,6 @@ export default function Chat() {
           </button>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 0.5s ease-out;
-        }
-
-        .scrollbar-thin::-webkit-scrollbar {
-          width: 4px;
-        }
-        
-        .scrollbar-thumb-white\/20::-webkit-scrollbar-thumb {
-          background-color: rgba(255, 255, 255, 0.2);
-          border-radius: 2px;
-        }
-        
-        .scrollbar-track-transparent::-webkit-scrollbar-track {
-          background: transparent;
-        }
-      `}</style>
     </div>
   );
 }
