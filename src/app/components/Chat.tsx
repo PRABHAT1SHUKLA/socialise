@@ -4,16 +4,16 @@ import { useState, useEffect } from 'react';
 import { useSocket } from './SocketProvider';
 
 export default function Chat() {
-     const socket = useSocket()
+  const socket = useSocket()
   const [messages, setMessages] = useState<{ id: string; text: string; timestamp: string }[]>([]);
   const [input, setInput] = useState('');
   const [connectionStatus, setConnectionStatus] = useState('Disconnected');
 
   useEffect(() => {
     // Connect to socket
-   
-    if(!socket) return ;
-    
+
+    if (!socket) return;
+
     socket.connect();
 
     // Connection status handlers
@@ -51,17 +51,17 @@ export default function Chat() {
   const sendMessage = () => {
     if (input.trim()) {
       console.log('Sending message:', input);
-      
+
       // Add the message immediately to our local state for instant feedback
       const newMessage = {
         id: socket.id || 'You',
         text: input,
         timestamp: new Date().toISOString(),
       };
-      
+
       // Emit to server
       socket.emit('chatMessage', { text: input });
-      
+
       // Clear input
       setInput('');
     }
@@ -81,10 +81,9 @@ export default function Chat() {
       <div className="bg-black/20 backdrop-blur-sm border-b border-white/10 p-4 z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className={`w-3 h-3 rounded-full animate-pulse ${
-              connectionStatus === 'Connected' ? 'bg-green-400' : 
-              connectionStatus === 'Error' ? 'bg-red-400' : 'bg-yellow-400'
-            }`}></div>
+            <div className={`w-3 h-3 rounded-full animate-pulse ${connectionStatus === 'Connected' ? 'bg-green-400' :
+                connectionStatus === 'Error' ? 'bg-red-400' : 'bg-yellow-400'
+              }`}></div>
             <h1 className="text-white font-bold text-lg bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               Live Chat
             </h1>
@@ -140,7 +139,7 @@ export default function Chat() {
             {/* Subtle glow effect */}
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 -z-10 blur-xl"></div>
           </div>
-          <button 
+          <button
             onClick={sendMessage}
             disabled={connectionStatus !== 'Connected' || !input.trim()}
             className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl font-semibold shadow-lg hover:shadow-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center space-x-2 min-w-fit disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
